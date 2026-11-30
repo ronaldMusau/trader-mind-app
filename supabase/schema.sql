@@ -28,7 +28,7 @@ alter table public.watch_state add constraint watch_state_pkey PRIMARY KEY (trad
 alter table public.approvals add constraint approvals_pkey PRIMARY KEY (trade_id);
 alter table public.approvals add constraint approvals_decision_check CHECK ((decision = ANY (ARRAY['approve'::text, 'reject'::text])));
 alter table public.approvals add constraint approvals_trade_id_fkey FOREIGN KEY (trade_id) REFERENCES trades(id) ON DELETE CASCADE;
-alter table public.approvals add constraint approvals_stake_range CHECK (((stake_usd IS NULL) OR ((stake_usd > (0)::numeric) AND (stake_usd <= (4)::numeric))));
+alter table public.approvals add constraint approvals_stake_range CHECK (((stake_usd IS NULL) OR ((stake_usd > (0)::numeric) AND (stake_usd <= (20)::numeric))));   -- raised from 4 on 2026-11-30: stakes follow the account size (the real cap is in rules.json, scaled)
 alter table public.approvals add constraint approvals_who CHECK (((auto = true) OR (decided_by IS NOT NULL)));
 
 -- row-level security: the app (signed in) can read; it can only write approvals for live demo tickets and its own settings
