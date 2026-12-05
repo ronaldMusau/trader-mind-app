@@ -691,7 +691,7 @@ function mindStatus(){
     st["m_"+c]={c:o.length?"ok":"idle",t:`${o.length} open · ${money(v)}`,d:[`${o.length} open now; ${cl.length} closed so far, total ${money(v)}.`,c==="commodity"?"The strongest market type in the 2-year replay: stakes x1.25.":c==="crypto"?"Binance test network, buys only.":"Pullback setups only (this type lost money on other setups)."],go:"results",cls:c}; }
   if((S.heartbeat||{}).paused){   // Ronald's power switch: the PC is off on purpose, so nothing is "wrong"
     for(const k in st) if(st[k].c==="bad"||st[k].c==="ok") st[k].c="idle";
-    st.core={c:"idle",t:"Paused by you",d:[`You switched Trader Mind OFF ${agoTxt(ago(S.heartbeat.paused_at||S.heartbeat.at))} to free your PC.`,"Nothing runs on the PC. Open demo trades stay protected at the broker and by the cloud watcher, which also records their closes.","Tap 'Trader Mind ON' on the PC's Desktop to resume; it catches up at once."],go:"home"}; }
+    st.core={c:"idle",t:"Paused by you",d:[`You switched Trader Mind OFF ${agoTxt(ago(S.heartbeat.paused_at||S.heartbeat.at))} to free your PC.`,"Nothing runs on the PC. Open demo trades stay protected at the broker and by the cloud watcher, which also records their closes.","Double-click the red Trader Mind button on the PC's Desktop to resume; it catches up at once."],go:"home"}; }
   return {st,open};
 }
 let mindRAF=null, pulses=[];
